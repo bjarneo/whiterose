@@ -163,6 +163,16 @@
     <script src="script.js" defer></script>
   </head>
   <body>
+    <svg class="wr-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow-ur" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.75 4.5h5.75v5.75"/></symbol>
+      <symbol id="i-arrow-r" viewBox="0 0 16 16"><path d="M2.75 8h10.5M8.75 3.5L13.25 8l-4.5 4.5"/></symbol>
+      <symbol id="i-arrow-u" viewBox="0 0 16 16"><path d="M8 13.25V2.75M3.5 7.25L8 2.75l4.5 4.5"/></symbol>
+      <symbol id="i-arrow-d" viewBox="0 0 16 16"><path d="M8 2.75v10.5M3.5 8.75L8 13.25l4.5-4.5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.75 7.25L8 10.5l3.25-3.25M3 13.5h10"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.75"/><path d="M10.5 5.5V4.25A1.75 1.75 0 0 0 8.75 2.5h-4.5A1.75 1.75 0 0 0 2.5 4.25v4.5c0 .97.78 1.75 1.75 1.75H5.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.25 3.25L13 5"/></symbol>
+    </svg>
+
     <div class="wr" data-root data-contact="closed">
       <canvas class="wr-canvas" data-canvas aria-hidden="true"></canvas>
       <div class="wr-zone" data-zone aria-hidden="true"></div>
@@ -174,15 +184,18 @@
             <span>White Rose</span>
           </a>
           <div class="wr-tools" data-js-only>
-            <span class="wr-counter" data-counter aria-hidden="true">01 / 09</span>
-            <button class="wr-pill" type="button" data-theme-toggle>Dark</button>
-            <button class="wr-pill" type="button" data-sound-toggle aria-pressed="true">Sound on</button>
+            <span class="wr-counter" data-counter aria-hidden="true"><span data-counter-cur>01</span><span class="wr-counter-sep">/</span><span data-counter-total>09</span></span>
+            <button class="wr-pill" type="button" data-theme-toggle data-mode="dark">
+              <span class="wr-theme-ico" aria-hidden="true"></span><span data-theme-label>Dark</span>
+            </button>
+            <button class="wr-pill" type="button" data-sound-toggle aria-pressed="true">
+              <span class="wr-led" aria-hidden="true"></span>Sound
+            </button>
           </div>
         </header>
 
         <main class="wr-panel" data-panel>
           <section class="wr-section wr-prose" id="intro" data-section data-word="white rose" aria-labelledby="intro-title">
-            <p class="wr-kicker">Software engineering consultancy</p>
             <h1 id="intro-title">White Rose software engineering consultancy.</h1>
             <p class="wr-lead">
               White Rose reviews software systems, plans technical work, clarifies engineering decisions,
@@ -190,7 +203,9 @@
               for teams that need clear direction, safer delivery, and maintainable software without unnecessary process.
             </p>
             <div class="wr-actions">
-              <a class="wr-btn wr-btn-primary" href="#work">View services</a>
+              <a class="wr-btn wr-btn-primary" href="#work">
+                View services<svg class="wr-i wr-i-end wr-i-go" aria-hidden="true"><use href="#i-arrow-r"/></svg>
+              </a>
               <a class="wr-btn wr-btn-secondary" href="#contact" data-open-contact>Discuss a project</a>
             </div>
           </section>
@@ -204,100 +219,100 @@
             </p>
           </section>
 
-          <section class="wr-section" id="work" data-section data-word="work" aria-labelledby="work-title">
+          <section class="wr-section wr-list" id="work" data-section data-word="work" aria-labelledby="work-title">
             <h2 id="work-title">What White Rose does</h2>
-            <div class="wr-grid">
-              <article class="wr-item">
-                <span class="wr-num">01</span>
+            <ol class="wr-rows" role="list">
+              <li class="wr-row">
+                <span class="wr-num" aria-hidden="true">01</span>
                 <h3>Technical direction</h3>
                 <p>Help decide what to build, what to simplify, and what to avoid before a roadmap becomes costly.</p>
-              </article>
-              <article class="wr-item">
-                <span class="wr-num">02</span>
+              </li>
+              <li class="wr-row">
+                <span class="wr-num" aria-hidden="true">02</span>
                 <h3>Architecture review</h3>
                 <p>Review systems, codebases, and infrastructure to find reliability risks, security gaps, bottlenecks, and unnecessary complexity.</p>
-              </article>
-              <article class="wr-item">
-                <span class="wr-num">03</span>
+              </li>
+              <li class="wr-row">
+                <span class="wr-num" aria-hidden="true">03</span>
                 <h3>Development</h3>
                 <p>Build features, integrations, backend services, and internal tooling with maintainability, observability, deployment, and handover in mind.</p>
-              </article>
-              <article class="wr-item">
-                <span class="wr-num">04</span>
+              </li>
+              <li class="wr-row">
+                <span class="wr-num" aria-hidden="true">04</span>
                 <h3>DevSecOps</h3>
                 <p>Support deployment, infrastructure, automation, reliability, and security workflows so releases are easier to repeat, inspect, and recover from.</p>
-              </article>
-            </div>
+              </li>
+            </ol>
           </section>
 
-          <section class="wr-section" id="products" data-section data-word="products" aria-labelledby="products-title">
+          <section class="wr-section wr-list" id="products" data-section data-word="products" aria-labelledby="products-title">
             <h2 id="products-title">Products White Rose owns</h2>
-            <div class="wr-grid wr-grid-products">
-              <article class="wr-item">
-                <span class="wr-num">01</span>
-                <h3 class="wr-title-lg"><a href="https://contextowl.co" target="_blank" rel="noopener">ContextOwl ↗</a></h3>
+            <ol class="wr-rows" role="list">
+              <li class="wr-row wr-row-link">
+                <span class="wr-num" aria-hidden="true">01</span>
+                <h3><a href="https://contextowl.co" target="_blank" rel="noopener">ContextOwl<svg class="wr-i wr-i-out" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
                 <p><a href="https://contextowl.co" target="_blank" rel="noopener">contextowl.co</a> is a product owned by White Rose.</p>
-              </article>
-              <article class="wr-item">
-                <span class="wr-num">02</span>
-                <h3 class="wr-title-lg"><a href="https://finnfisk.no" target="_blank" rel="noopener">Finnfisk ↗</a></h3>
+              </li>
+              <li class="wr-row wr-row-link">
+                <span class="wr-num" aria-hidden="true">02</span>
+                <h3><a href="https://finnfisk.no" target="_blank" rel="noopener">Finnfisk<svg class="wr-i wr-i-out" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
                 <p><a href="https://finnfisk.no" target="_blank" rel="noopener">finnfisk.no</a> is a sport fishing guide for Innlandet, owned by White Rose.</p>
-              </article>
-              <article class="wr-item">
-                <span class="wr-num">03</span>
-                <h3 class="wr-title-lg"><a href="https://cliamp.stream" target="_blank" rel="noopener">cliamp ↗</a></h3>
+              </li>
+              <li class="wr-row wr-row-link">
+                <span class="wr-num" aria-hidden="true">03</span>
+                <h3><a href="https://cliamp.stream" target="_blank" rel="noopener">cliamp<svg class="wr-i wr-i-out" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
                 <p><a href="https://cliamp.stream" target="_blank" rel="noopener">cliamp.stream</a> is a terminal music player inspired by Winamp, owned by White Rose.</p>
-              </article>
-              <article class="wr-item">
-                <span class="wr-num">04</span>
-                <h3 class="wr-title-lg"><a href="https://bjarneo.github.io/flux/" target="_blank" rel="noopener">Flux ↗</a></h3>
+              </li>
+              <li class="wr-row wr-row-link">
+                <span class="wr-num" aria-hidden="true">04</span>
+                <h3><a href="https://bjarneo.github.io/flux/" target="_blank" rel="noopener">Flux<svg class="wr-i wr-i-out" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
                 <p><a href="https://bjarneo.github.io/flux/" target="_blank" rel="noopener">Flux</a> connects an Omarchy computer to a phone for files, clipboard, notifications, and media. It is owned by White Rose.</p>
-              </article>
-              <article class="wr-item">
-                <span class="wr-num">05</span>
-                <h3 class="wr-title-lg"><a href="https://github.com/bjarneo/detent" target="_blank" rel="noopener">Detent ↗</a></h3>
+              </li>
+              <li class="wr-row wr-row-link">
+                <span class="wr-num" aria-hidden="true">05</span>
+                <h3><a href="https://github.com/bjarneo/detent" target="_blank" rel="noopener">Detent<svg class="wr-i wr-i-out" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
                 <p><a href="https://github.com/bjarneo/detent" target="_blank" rel="noopener">Detent</a> is an Android home screen that you turn, owned by White Rose. Apps sit on a dial at the edge of the screen.</p>
-              </article>
-            </div>
+              </li>
+            </ol>
           </section>
 
-          <section class="wr-section" id="principles" data-section data-word="principles" aria-labelledby="principles-title">
+          <section class="wr-section wr-list" id="principles" data-section data-word="principles" aria-labelledby="principles-title">
             <h2 id="principles-title">How the work is done</h2>
-            <div class="wr-grid wr-grid-principles">
-              <article class="wr-item">
-                <h3 class="wr-title-lg">Readable</h3>
+            <ul class="wr-rows wr-rows-big" role="list">
+              <li class="wr-row">
+                <h3>Readable</h3>
                 <p>Recommendations should be easy to understand and act on.</p>
-              </article>
-              <article class="wr-item">
-                <h3 class="wr-title-lg">Durable</h3>
+              </li>
+              <li class="wr-row">
+                <h3>Durable</h3>
                 <p>Advice should avoid unnecessary complexity.</p>
-              </article>
-              <article class="wr-item">
-                <h3 class="wr-title-lg">Exact</h3>
+              </li>
+              <li class="wr-row">
+                <h3>Exact</h3>
                 <p>Technical choices should match the actual constraints.</p>
-              </article>
-            </div>
+              </li>
+            </ul>
           </section>
 
-          <section class="wr-section" id="proof" data-section data-word="proof" aria-labelledby="proof-title">
+          <section class="wr-section wr-list" id="proof" data-section data-word="proof" aria-labelledby="proof-title">
             <h2 id="proof-title">Practical engineering signals</h2>
-            <div class="wr-grid">
-              <article class="wr-item">
-                <span class="wr-num">01</span>
+            <ol class="wr-rows" role="list">
+              <li class="wr-row">
+                <span class="wr-num" aria-hidden="true">01</span>
                 <h3>Senior judgment</h3>
                 <p>Work starts with the actual system, constraints, risks, and tradeoffs before recommending a direction.</p>
-              </article>
-              <article class="wr-item">
-                <span class="wr-num">02</span>
+              </li>
+              <li class="wr-row">
+                <span class="wr-num" aria-hidden="true">02</span>
                 <h3>Implementation support</h3>
                 <p>Advice can continue into hands-on development, automation, deployment, reliability, and security work.</p>
-              </article>
-              <article class="wr-item">
-                <span class="wr-num">03</span>
+              </li>
+              <li class="wr-row">
+                <span class="wr-num" aria-hidden="true">03</span>
                 <h3>Public technical profile</h3>
                 <p>Review public engineering work on <a href="https://github.com/bjarneo" target="_blank" rel="noopener">GitHub</a> or read more at <a href="https://oever.li" target="_blank" rel="noopener">oever.li</a>.</p>
-              </article>
-            </div>
+              </li>
+            </ol>
           </section>
 
           <section class="wr-section wr-prose" id="about" data-section data-word="about" aria-labelledby="about-title">
@@ -306,37 +321,58 @@
               Bjarne works with software engineering, infrastructure, DevSecOps, and practical technical direction.
               Projects often combine architecture review, hands-on programming, platform automation, and advisory support
               for teams that need an experienced engineer to move critical software work forward.
-              <a class="wr-strong-link" href="https://github.com/bjarneo" target="_blank" rel="noopener">View GitHub</a>
-              or <a class="wr-strong-link" href="https://oever.li" target="_blank" rel="noopener">read more at oever.li</a>.
             </p>
+            <div class="wr-actions">
+              <a class="wr-btn wr-btn-secondary" href="https://github.com/bjarneo" target="_blank" rel="noopener">
+                View GitHub<svg class="wr-i wr-i-end wr-i-out" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+              </a>
+              <a class="wr-btn wr-btn-secondary" href="https://oever.li" target="_blank" rel="noopener">
+                Read more at oever.li<svg class="wr-i wr-i-end wr-i-out" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+              </a>
+            </div>
           </section>
 
-          <section class="wr-section" id="media" data-section data-word="media" aria-labelledby="media-title">
+          <section class="wr-section wr-list" id="media" data-section data-word="media" aria-labelledby="media-title">
             <h2 id="media-title">Brand assets for external use</h2>
-            <div class="wr-grid wr-grid-media">
+            <div class="wr-grid">
               <article class="wr-media">
                 <div class="wr-preview">
-                  <img src="assets/logo.svg" alt="White Rose logo mark" loading="lazy">
+                  <img src="assets/logo.svg" alt="White Rose logo mark" loading="lazy" width="256" height="256">
                 </div>
-                <h3>Logo mark, white</h3>
+                <div class="wr-media-head">
+                  <h3>Logo mark, white</h3>
+                  <span class="wr-meta">SVG</span>
+                </div>
                 <p>Transparent SVG for dark backgrounds, press, partner pages, and external references.</p>
-                <a class="wr-download" href="assets/logo.svg" download>Download SVG</a>
+                <a class="wr-download" href="assets/logo.svg" download>
+                  <svg class="wr-i" aria-hidden="true"><use href="#i-download"/></svg>Download SVG
+                </a>
               </article>
               <article class="wr-media">
                 <div class="wr-preview wr-preview-light">
-                  <img src="assets/logo-black.svg" alt="White Rose black logo mark" loading="lazy">
+                  <img src="assets/logo-black.svg" alt="White Rose black logo mark" loading="lazy" width="256" height="256">
                 </div>
-                <h3>Logo mark, black</h3>
+                <div class="wr-media-head">
+                  <h3>Logo mark, black</h3>
+                  <span class="wr-meta">SVG</span>
+                </div>
                 <p>Transparent SVG for light backgrounds and monochrome external use.</p>
-                <a class="wr-download" href="assets/logo-black.svg" download>Download SVG</a>
+                <a class="wr-download" href="assets/logo-black.svg" download>
+                  <svg class="wr-i" aria-hidden="true"><use href="#i-download"/></svg>Download SVG
+                </a>
               </article>
               <article class="wr-media">
                 <div class="wr-preview">
-                  <img class="wr-cover" src="assets/white-rose-wallpaper.png" alt="White Rose dark wallpaper preview" loading="lazy">
+                  <img class="wr-cover" src="assets/white-rose-wallpaper.png" alt="White Rose dark wallpaper preview" loading="lazy" width="3840" height="2160">
                 </div>
-                <h3>Wallpaper</h3>
+                <div class="wr-media-head">
+                  <h3>Wallpaper</h3>
+                  <span class="wr-meta">PNG · 3840 × 2160</span>
+                </div>
                 <p>Vantablack wallpaper with the White Rose mark, sized for desktop backgrounds.</p>
-                <a class="wr-download" href="assets/white-rose-wallpaper.png" download>Download PNG</a>
+                <a class="wr-download" href="assets/white-rose-wallpaper.png" download>
+                  <svg class="wr-i" aria-hidden="true"><use href="#i-download"/></svg>Download PNG
+                </a>
               </article>
             </div>
           </section>
@@ -345,14 +381,22 @@
             <h2 id="contact-title">Need help with a technical decision?</h2>
             <a class="wr-email" href="mailto:bjarne@oever.li">bjarne@oever.li</a>
             <div class="wr-actions">
-              <a class="wr-btn wr-btn-primary" href="mailto:bjarne@oever.li">Write email</a>
-              <button class="wr-btn wr-btn-secondary" type="button" data-copy="bjarne@oever.li" data-js-only>Copy email</button>
+              <a class="wr-btn wr-btn-primary" href="mailto:bjarne@oever.li">
+                Write email<svg class="wr-i wr-i-end wr-i-out" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+              </a>
+              <button class="wr-btn wr-btn-secondary" type="button" data-copy="bjarne@oever.li" data-js-only>
+                <svg class="wr-i wr-i-start wr-i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="wr-i wr-i-start wr-i-done" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label aria-live="polite">Copy email</span>
+              </button>
             </div>
           </section>
         </main>
 
         <div class="wr-hint" data-js-only>
-          <span>Scroll, drag the dial, or use ↑ ↓</span>
+          <span>Scroll, drag the dial, or use</span>
+          <span class="wr-keys">
+            <kbd><svg class="wr-i" aria-hidden="true"><use href="#i-arrow-u"/></svg><span class="wr-sr">Up arrow</span></kbd>
+            <kbd><svg class="wr-i" aria-hidden="true"><use href="#i-arrow-d"/></svg><span class="wr-sr">Down arrow</span></kbd>
+          </span>
         </div>
 
         <nav class="wr-labels" data-labels aria-label="Sections" data-js-only>
@@ -369,13 +413,24 @@
       </div>
 
       <div class="wr-sheet" data-sheet role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
-        <button class="wr-sheet-close" type="button" data-close>Close<span class="wr-key"> · Esc</span></button>
-        <p class="wr-sheet-kicker">Contact</p>
-        <h2 id="sheet-title">Need help with a technical decision?</h2>
-        <a class="wr-sheet-email" href="mailto:bjarne@oever.li">bjarne@oever.li</a>
-        <div class="wr-actions">
-          <a class="wr-btn wr-btn-primary" href="mailto:bjarne@oever.li">Write email</a>
-          <button class="wr-btn wr-btn-secondary" type="button" data-copy="bjarne@oever.li">Copy email</button>
+        <div class="wr-sheet-top">
+          <span class="wr-brand" aria-hidden="true">
+            <img src="assets/logo-small.svg" alt="" width="22" height="22">
+            <span>White Rose</span>
+          </span>
+          <button class="wr-sheet-close" type="button" data-close>Close<kbd class="wr-key">Esc</kbd></button>
+        </div>
+        <div class="wr-sheet-body">
+          <h2 id="sheet-title">Need help with a technical decision?</h2>
+          <a class="wr-sheet-email" href="mailto:bjarne@oever.li">bjarne@oever.li</a>
+          <div class="wr-actions">
+            <a class="wr-btn wr-btn-primary" href="mailto:bjarne@oever.li">
+              Write email<svg class="wr-i wr-i-end wr-i-out" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <button class="wr-btn wr-btn-secondary" type="button" data-copy="bjarne@oever.li">
+              <svg class="wr-i wr-i-start wr-i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="wr-i wr-i-start wr-i-done" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label aria-live="polite">Copy email</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
